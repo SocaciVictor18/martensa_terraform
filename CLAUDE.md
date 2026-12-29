@@ -39,8 +39,9 @@ unconsumed (blueprint §4) and the reasoning was right at the time: a declined c
 about the order, so a consumer that only logged would be machinery pretending to be a decision.
 What changed is that there is now something to *do* with it. The premise fell; the rule did not.
 
-**Three services now produce as well as consume**, which is the shape to expect from here:
-Catalog (`promotion-started`), Inventory (`stock-ran-low`), Users (`account-security`). A service
+**Four services both produce and consume**, which is the shape to expect from here: Orders,
+Payments, Inventory (`stock-ran-low`) and Users (`account-security`). Catalog
+(`promotion-started`) only produces, and Notification only consumes. A service
 that publishes needs an outbox — a marker column for one event type, the generic table for
 several — and the reasoning for both is in the Kafka section below.
 
