@@ -19,7 +19,7 @@ RS256 JWT issuer, sign in with Google, loyalty points ledger, account-security o
 (products, categories, promotions, first Kafka producer), Inventory (stock, reservations, first
 Kafka consumer, and since V4 a producer too), Cart (Redis, no relational database), Orders (the
 first orchestrator and the generic outbox), Payments (EuPlătesc hosted page + signed IPN, the
-first inbound webhook), Notification (`martensa-notification` — outbound email, seven topics
+first inbound webhook), Notification (`martensa-notification` — outbound email, nine topics
 consumed and none produced, no customer-facing HTTP at all), Gateway (Spring Cloud Gateway,
 reactive, owns no data at all), Frontend (`martensa-frontend` — React 19 + Vite + TypeScript +
 Tailwind, talks only to the gateway, owns no data either), and the **AWS infrastructure**
@@ -39,8 +39,9 @@ unconsumed (blueprint §4) and the reasoning was right at the time: a declined c
 about the order, so a consumer that only logged would be machinery pretending to be a decision.
 What changed is that there is now something to *do* with it. The premise fell; the rule did not.
 
-**Three services now produce as well as consume**, which is the shape to expect from here:
-Catalog (`promotion-started`), Inventory (`stock-ran-low`), Users (`account-security`). A service
+**Four services both produce and consume**, which is the shape to expect from here: Orders,
+Payments, Inventory (`stock-ran-low`) and Users (`account-security`). Catalog
+(`promotion-started`) only produces, and Notification only consumes. A service
 that publishes needs an outbox — a marker column for one event type, the generic table for
 several — and the reasoning for both is in the Kafka section below.
 
