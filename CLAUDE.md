@@ -19,7 +19,7 @@ RS256 JWT issuer, sign in with Google, loyalty points ledger, account-security o
 (products, categories, promotions, first Kafka producer), Inventory (stock, reservations, first
 Kafka consumer, and since V4 a producer too), Cart (Redis, no relational database), Orders (the
 first orchestrator and the generic outbox), Payments (EuPlătesc hosted page + signed IPN, the
-first inbound webhook), Notification (`martensa-notification` — outbound email, seven topics
+first inbound webhook), Notification (`martensa-notification` — outbound email, nine topics
 consumed and none produced, no customer-facing HTTP at all), Gateway (Spring Cloud Gateway,
 reactive, owns no data at all), Frontend (`martensa-frontend` — React 19 + Vite + TypeScript +
 Tailwind, talks only to the gateway, owns no data either), and the **AWS infrastructure**
